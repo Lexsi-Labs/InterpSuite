@@ -1,0 +1,2074 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A unified, reproducible framework for post-hoc interpretability on PyTorch models">
+      
+      
+        <meta name="author" content="Lexsi Labs">
+      
+      
+        <link rel="canonical" href="https://interpsuite.lexsi.ai/release-notes/">
+      
+      
+        <link rel="prev" href="../contributing/guide/">
+      
+      
+        <link rel="next" href="../community/licences/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+  
+    <title>Release Notes · InterpSuite</title>
+  
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Schibsted+Grotesk:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Schibsted Grotesk";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/interpsuite.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  
+  
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InterpSuite">
+  <meta property="og:title" content="Release Notes · InterpSuite">
+  <meta property="og:description" content="A unified, reproducible framework for post-hoc interpretability on PyTorch models">
+  <meta property="og:url" content="https://interpsuite.lexsi.ai/release-notes/">
+  <meta property="og:image" content="https://interpsuite.lexsi.ai//assets/interpsuite-logo-black.png">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Release Notes · InterpSuite">
+  <meta name="twitter:description" content="A unified, reproducible framework for post-hoc interpretability on PyTorch models">
+  <meta name="twitter:image" content="https://interpsuite.lexsi.ai//assets/interpsuite-logo-black.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "InterpSuite",
+    "description": "A unified, reproducible framework for post-hoc interpretability on PyTorch models",
+    "url": "https://interpsuite.lexsi.ai/",
+    "codeRepository": "https://github.com/Lexsi-Labs/interpsuite",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.10+",
+    "license": "https://github.com/Lexsi-Labs/interpsuite/blob/main/LICENSE",
+    "author": [
+      {"@type": "Person", "name": "Pratinav Seth"},
+      {"@type": "Person", "name": "Ananth Eswar"},
+      {"@type": "Person", "name": "Utsav Avaiya"},
+      {"@type": "Person", "name": "RamReddy Nishanth Reddy"},
+      {"@type": "Person", "name": "Neeraj Kumar Singh"},
+      {"@type": "Person", "name": "Omkar Kakade"},
+      {"@type": "Person", "name": "Chintan Chitroda"},
+      {"@type": "Person", "name": "Vinay Kumar Sankarapu"}
+    ],
+    "keywords": "interpretability, attribution, explainability, layer-wise relevance propagation, integrated gradients, KernelSHAP, DLBacktrace, PyTorch"
+  }
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#release-notes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="InterpSuite" class="md-header__button md-logo" aria-label="InterpSuite" data-md-component="logo">
+      <img class="is-logo is-logo--light" src="../assets/interpsuite-mark-light.png" alt="InterpSuite">
+<img class="is-logo is-logo--dark"  src="../assets/interpsuite-mark-dark.png" alt="InterpSuite">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            InterpSuite
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Release Notes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Lexsi-Labs/InterpSuite" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Lexsi-Labs/InterpSuite
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../user-guide/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../methods/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Methods
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api-reference/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../advanced/architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../contributing/guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Community
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="InterpSuite" class="md-nav__button md-logo" aria-label="InterpSuite" data-md-component="logo">
+      <img class="is-logo is-logo--light" src="../assets/interpsuite-mark-light.png" alt="InterpSuite">
+<img class="is-logo is-logo--dark"  src="../assets/interpsuite-mark-dark.png" alt="InterpSuite">
+    </a>
+    InterpSuite
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Lexsi-Labs/InterpSuite" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Lexsi-Labs/InterpSuite
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../getting-started/installation/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../user-guide/overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../methods/overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../api-reference/overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../examples/overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../advanced/architecture/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#100-30-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0 (30 December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0.0 (30 December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Other changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api-scoring-and-code-review-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API, scoring, and code-review fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dlbacktrace-fixes-and-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DLBacktrace fixes and diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-dependency-and-2026-model-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU, dependency, and 2026-model compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docs-and-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs and examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#020-28-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.0 (28 December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.0 (28 December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/licences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licenses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#100-30-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0 (30 December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0.0 (30 December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Other changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api-scoring-and-code-review-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API, scoring, and code-review fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dlbacktrace-fixes-and-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DLBacktrace fixes and diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-dependency-and-2026-model-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU, dependency, and 2026-model compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docs-and-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docs and examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#020-28-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.0 (28 December 2026)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.0 (28 December 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breaking changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../contributing/guide/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Community
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
+<p>Changes to the library. Each breaking change says how to get the old behaviour back, where that is possible.</p>
+<h2 id="100-30-december-2026">1.0.0 (30 December 2026)<a class="headerlink" href="#100-30-december-2026" title="Permanent link">&para;</a></h2>
+<p>The first public release. It was numbered 0.2.1 while it was being prepared. Result files that name a 0.2.1 build
+or wheel were run on this code as it stood before the LRP-on-CNN entry below was added.</p>
+<h3 id="breaking-changes">Breaking changes<a class="headerlink" href="#breaking-changes" title="Permanent link">&para;</a></h3>
+<p>These four change the scores or the saved record of a run. Each says how to get the old behaviour back, where that
+is possible.</p>
+<ul>
+<li><strong>DLBacktrace output.</strong> A single generated token now gives one score per input token as the canonical
+  output (it used to be the whole relevance trace, which stays in <code>raw.values["relevance_trace"]</code>). On
+  DistilBERT and BERT classifiers every token score was zero, because <code>dl-backtrace</code> stops at the node that adds
+  the embeddings; the scores are now read from that node, with a warning and
+  <code>raw.metadata["token_relevance_source"]</code>.</li>
+<li>
+<p><strong>DLBacktrace generation ran causal language models without the causal mask on a GPU.</strong> With the attention
+  mask on a CUDA device and the default fused (<code>sdpa</code>) attention, transformers passes the causal mask through
+  <code>AttentionMaskConverter._unmask_unattended</code>, and <code>dl-backtrace</code> 0.1.13 executes the
+  <code>torch.all(dim=-1, keepdim=True)</code> inside it without its arguments. That multiplied the whole mask by zero, so
+  its forward pass was not the model's and the relevance explained another computation, with no error. With the
+  pinned versions its logits were off by up to 69 on GPT-2, 26 on Qwen3-0.6B and 6.8 on Llama-3.2-1B. A CPU
+  device, eager attention and one-token prompts were not affected. DLBacktrace scores
+  for decoder-only models computed before this fix with default attention on a GPU, the example notebooks
+  included, need a re-run. Now:</p>
+<ul>
+<li>For inputs without padding, <code>DLBacktraceMethod</code> replaces that step (the identity there) while
+  <code>dl-backtrace</code> traces and runs the model. Its logits then equal the model's on GPT-2, Qwen3-0.6B and
+  Llama-3.2-1B (12 of 12 prompts each, largest difference 0.0000).</li>
+<li>Every greedy generation run compares DLBacktrace's first-step logits with one forward pass of the model,
+  records <code>raw.metadata["first_token_check"]</code>, <code>["attention_implementation"]</code> and
+  <code>["causal_mask_step_replaced"]</code>, repeats the run with eager attention if they differ, and raises a
+  <code>RuntimeError</code> if they still do (a padded prompt is the known case). <code>config={"allow_mismatch": True}</code>
+  returns the scores with a <code>RuntimeWarning</code> instead.</li>
+<li>A padded input is run with eager attention first (the mis-executed step is skipped there). If the run
+  cannot be checked against the model (several prompts, sampling or beams), a padded input is refused
+  with a <code>ValueError</code>. The comparison ignores the tokens a repetition penalty changes.</li>
+<li><code>config={"attention_implementation": "loaded", "allow_mismatch": True}</code> gives the old behaviour.
+  <strong>Results change</strong> for DLBacktrace generation on models loaded the default way on a GPU, and by the code path
+  also for <code>ImportanceScorer</code> with DLBacktrace (that was read from the code, not run).</li>
+<li><strong>The input hash of a saved run is a hash of the input.</strong> <code>ArtifactManager.save_run</code> filled
+  <code>manifest.input_hash</code> from the attribution scores, so two methods on one input got different hashes.
+  <code>ExplanationRun</code> now records a hash of the model inputs in <code>raw.metadata["input_hash"]</code> and <code>save_run</code> uses it;
+  a run without one keeps an empty hash unless the caller sets it. Hashes in manifests saved earlier do not
+  identify the input.</li>
+<li><strong>Integrated Gradients: <code>baseline="auto"</code> starts generation from the EOS token.</strong> The order for generation is
+  now EOS, PAD, BOS (it was PAD, EOS, BOS); every task other than generation keeps PAD first. On the three Llama models measured
+  through the library, EOS left a smaller completeness gap than
+  PAD at 64 and 256 steps. This changes IG scores on generation models whose config defines both tokens;
+  <code>baseline="pad"</code> restores the old start. Results in this repository computed before the change, including the
+  IG rows of the token-deletion check, used the old order.</li>
+</ul>
+</li>
+</ul>
+<h3 id="other-changes">Other changes<a class="headerlink" href="#other-changes" title="Permanent link">&para;</a></h3>
+<h4 id="api-scoring-and-code-review-fixes">API, scoring, and code-review fixes<a class="headerlink" href="#api-scoring-and-code-review-fixes" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong><code>ig_baseline</code> in the importance scorers.</strong> <code>get_neuron_importance</code>, <code>ImportanceScorer</code> and
+  <code>IGImportanceScorer</code> take <code>ig_baseline</code> (<code>"auto"</code> by default, or <code>"pad"</code>, <code>"eos"</code>, <code>"bos"</code>, <code>"zero"</code> or a token
+  id) and pass it to Integrated Gradients. Before, they always used <code>"auto"</code>, so scores made from another start,
+  such as the zero start of earlier development versions, could not be reproduced through them.</li>
+<li><strong>Fixes from a review of the paper against the code.</strong> The CLI used to fall back to the predicted class when
+  <code>task.target_spec</code> could not be resolved; it now stops with an error, and it prints a line when no target is
+  given. CLI-saved manifests now record the seed and the target. <code>peak_cpu_ram_gb</code> was the starting value because
+  the monitor switched itself off before its last reading; it is now the larger of the start and end readings.
+  An evaluation metric that was requested is marked failed when the scores cannot be read (it used to be left
+  out). Sequential runs of a method that uses no scalar target (attention) no longer record
+  <code>target_semantics_applied=True</code>. DLBacktrace warns when it is given a target it cannot use.
+  <code>visualize_dlbacktrace()</code> says when the Graphviz program <code>dot</code> is missing, instead of failing inside the
+  graphviz package.
+  The built-in calibration datasets (<code>dataset="wikitext-2"</code>, <code>"sst2"</code>) are loaded by their full Hub ids
+  (<code>Salesforce/wikitext</code>, <code>stanfordnlp/sst2</code>); huggingface_hub 1.0 and newer reject the old short names.</li>
+<li><strong>Fixes from a second code review.</strong> After an LRP run with a canonizer the model is now put back also when the
+  canonizer fails half-way, and the layer hooks are removed when the attribution raises. ZBox bounds given per
+  channel (shape <code>[1, C]</code>) no longer stop the range check. The DLBacktrace first-token check now counts a huge
+  positive score as a difference; only switched-off tokens are left out. A manifest whose method config holds an
+  object such as a canonizer is written with the object's class name instead of failing; a metric or target
+  that JSON cannot write still raises. The restore after a canonized run puts back only what Zennit's canonizers
+  set, so state a module keeps for itself during the forward pass is left alone. A failed stability check now
+  makes the overall status FAIL.</li>
+<li><strong>Plain text in reports and examples.</strong> The evaluation report, the status lines the library prints and the
+  example scripts no longer use emoji or tick marks. The wording of the messages is otherwise the same.</li>
+<li><strong>LRP on CNNs: two warnings and a <code>canonizers</code> option.</strong> The default map on a torchvision ResNet18 put 20% of
+  its weight on 50 pixels. InterpSuite passes Zennit's result through unchanged; the cause is two settings.
+  The ZBox rule of the first layer was given the range 0 to 1 for an ImageNet-normalised input, and no
+  canonizer was used, so relevance doubled at each skip connection (it summed to 252 on ResNet18 and to about
+  63,600 on ResNet50, where a run that conserves relevance sums to at most 1). <code>LRPMethod(config={"canonizers": [...]})</code> now passes Zennit
+  canonizers through, and the model's parameters are put back after the run (Zennit 1.0.0 leaves merged
+  weights in <code>state_dict()</code>). A <code>RuntimeWarning</code> is given when the input lies outside the ZBox range, and
+  another when the model has BatchNorm layers and no canonizer. The defaults are unchanged, so existing
+  scores do not move. The image on the home page now uses the input range. On MobileNetV2 and EfficientNet-B0
+  the relevance is inflated too and Zennit has no canonizer for them.</li>
+<li><strong>Saliency and Gradient×Input work on a frozen model and inside <code>torch.no_grad()</code>.</strong> They need the gradient
+  with respect to the embeddings, not the parameters, so the embedding output is made the start of the graph.</li>
+<li><strong>Saliency with <code>GenerationConfig</code></strong> raised "Unexpected attribution tensor shape". The multi-token loop now
+  reduces Saliency's per-token gradient vector to one score per token; the matrix equals
+  <code>GenerationAttributor(method="saliency")</code>.</li>
+<li><strong>Qwen3: neuron scores of <code>q_norm</code> and <code>k_norm</code>.</strong> These layers sit inside attention and emit
+  <code>[batch, tokens, heads, head_dim]</code>. The reduction to one score per neuron read that as an image map and kept
+  the token axis, so <code>CalibrationRunner</code> stopped with "size of tensor a (5) must match the size of tensor b (8)"
+  on prompts of different lengths, and <code>InterpQuery</code> returned one value per token for those layers. LayerNorm
+  and RMSNorm outputs now keep their last axis. <code>CalibrationRunner</code> names the layer if shapes still differ.</li>
+</ul>
+<h4 id="dlbacktrace-fixes-and-diagnostics">DLBacktrace fixes and diagnostics<a class="headerlink" href="#dlbacktrace-fixes-and-diagnostics" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>DLBacktrace errors say what is wrong.</strong> <code>dl-backtrace</code> can fail to import for reasons other than a missing
+  package: no <code>setuptools</code>, or no CUDA toolkit for the kernel it compiles at import. The library used to report
+  "DLBacktrace library is required. Please install it." in the first case and let a raw <code>OSError</code> through in the
+  second. It now raises one <code>ImportError</code> that names the cause, and <code>interpsuite.dlbacktrace_status()</code> returns
+  it without running anything. <code>setuptools</code> is now a dependency.</li>
+<li><strong>A DLBacktrace run no longer freezes the model.</strong> <code>dl-backtrace</code> calls <code>model.requires_grad_(False)</code> on the
+  model it is given and sets the default dtype, cuDNN and TF32 flags, deterministic algorithms and the gradient
+  mode for the whole process, and puts none of it back. After a DLBacktrace run, <code>GenerationAttributor</code> with
+  Saliency or Gradient×Input failed with "element 0 of tensors does not require grad", and a training loop on
+  that model would have updated nothing. Each parameter's <code>requires_grad</code> and those settings are now restored
+  after the run.</li>
+<li><strong>Errors that name the cause.</strong> A DLBacktrace run on a model that is not float32 raises a <code>ValueError</code> that
+  says so and how to cast it (it used to fail inside the tracing). A model <code>dl-backtrace</code> cannot export (Gemma 3)
+  and a run that exhausts GPU memory raise a <code>RuntimeError</code> that says which and what to use instead; when every
+  attempt fails, all their errors are reported. <code>ImportanceScorer</code> reports the first sample error when samples
+  fail. LRP with <code>transformers</code> 5 says that LXT is installed but cannot be imported with that version, where it
+  used to say "install lxt". A <code>dl-backtrace</code> import failure the library does not recognise now also says when
+  torch sees no CUDA device.</li>
+<li><strong>DLBacktrace with <code>min_new_tokens</code>.</strong> The first-token check reported a mismatch of 1e9 on a correct run when
+  <code>min_new_tokens</code> was set, because <code>dl-backtrace</code> switches the end-of-sequence token off with -1e9 (<code>dlb_auto_sampler.py</code>) and the check
+  compared that with the model's logit. Tokens a logits processor switched off are now left out of the comparison.</li>
+<li><strong>Saving a DLBacktrace run.</strong> <code>ArtifactManager.save_run</code> failed with a <code>PicklingError</code> on a DLBacktrace text run,
+  because the output's metadata holds the live DLBacktrace context. The saved output now leaves that context out
+  (a loaded run cannot call <code>print_all_relevance_info</code> or <code>visualize_dlbacktrace</code>; the scores and traces are
+  saved as before).</li>
+<li><strong>dl-backtrace no longer silences warnings.</strong> It calls <code>warnings.filterwarnings("ignore")</code> when it is imported
+  and switches categories off while it runs, which hid every later warning in the process. The caller's filters
+  are restored after the import and after each run.</li>
+<li><strong>DLBacktrace on a one-token prompt</strong> raised "Cannot create Dim with inconsistent min=1, max=1". Fixed.</li>
+<li><strong>DLBacktrace finds <code>ninja</code> in the environment.</strong> With Python started by its full path and the environment not
+  activated (a Jupyter kernel, a service), the import stopped with "Ninja is required to load C++ extensions"
+  although <code>ninja</code> was installed. The environment's scripts directory is now put on <code>PATH</code> before the import,
+  and the error names <code>ninja</code> when it is really missing.</li>
+</ul>
+<h4 id="gpu-dependency-and-2026-model-compatibility">GPU, dependency, and 2026-model compatibility<a class="headerlink" href="#gpu-dependency-and-2026-model-compatibility" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong><code>numpy&lt;2.6</code>.</strong> A fresh install on Python 3.12 resolved <code>numpy</code> 2.6.0, with which <code>import tensorflow</code> (2.22.1,
+  installed by <code>dl-backtrace</code>) fails. <code>transformers</code> imports TensorFlow when it is present, so no model class
+  could be loaded. <code>numpy</code> 2.5.5 works.</li>
+<li><strong>GPUs newer than torch 2.6.0</strong> (RTX 50 series, RTX PRO 6000 Blackwell) are now named as unsupported in the
+  installation page, and DLBacktrace says so when its kernel build stops with <code>Unknown CUDA arch</code>.</li>
+<li><strong>A clear error on those GPUs.</strong> torch 2.6.0 only warns on a card it was not built for, and a run then stalled
+  with the GPU idle. <code>ExplanationRun.execute()</code> and <code>GenerationAttributor.explain()</code> now raise a <code>RuntimeError</code>
+  before the first forward pass. It names the card and the torch build and says to use the CPU or an older GPU.
+  <code>interpsuite.unsupported_gpu_reason(device)</code> returns the same text, or <code>None</code>. Checked on an RTX PRO 6000
+  Blackwell: the error comes at once, and the same model then runs on the CPU. Every entry point that goes
+  through <code>ExplanationRun</code> is covered; calling a method's <code>explain()</code> directly is not.</li>
+<li><strong>A torch build that runs on those GPUs.</strong> The error and the installation page give one: torch 2.7.1+cu128,
+  installed over the pinned 2.6.0. On an RTX PRO 6000 Blackwell, with <code>dl-backtrace</code> 0.1.13 and <code>transformers</code>
+  4.52.3, the test suite passed (364 passed, 1 skipped) and all eight methods returned scores on GPT-2 and
+  DistilBERT, and DLBacktrace builds and runs. The pin itself is unchanged, because
+  <code>dl-backtrace</code> requires exactly <code>torch==2.6.0</code>.</li>
+<li><strong><code>logit_lens</code>, <code>activation_patching</code> and <code>sae_quality</code></strong> raise the same unsupported-GPU error.</li>
+<li><strong><code>datasets&gt;=3.0</code>.</strong> A fresh install resolved <code>datasets</code> 2.14, which cannot be imported with current <code>pyarrow</code>
+  (<code>PyExtensionType</code> was removed), so the built-in calibration datasets could not be loaded.</li>
+<li><strong>Task-by-method matrix</strong>: every task type with every
+  method on the pinned install, one row each, 148 rows: three SST-2 classifiers, GPT-2, Qwen3-1.7B, Llama-3.2-3B,
+  Llama-3.1-8B, Qwen3-8B, Gemma-3-4B, Phi-4-mini, Mistral-7B and five torchvision image models. Everything runs
+  with the right output except: DLBacktrace on a left-padded prompt (a warning in that run, an error now), on Gemma 3 and Phi-4-mini (cannot be
+  exported; clear error), and on 4B and larger models (not run: float32 and three times the weights in memory).
+  Models released in 2026 (Gemma 4, LFM2.5, Qwen3.5) cannot be loaded with the pinned <code>transformers</code> 4.52.3. What runs on them
+  with the newest versions installed over the pins differs by model.</li>
+<li><strong>Token deletion check</strong>: six methods on three SST-2
+  classifiers and on GPT-2, Llama-3.2-1B, Qwen3-0.6B and Gemma-3-1B, with the pinned versions. With its forward
+  pass fixed, DLBacktrace's top tokens matter far more than random ones on Llama-3.2-1B (+6.55 ± 0.71; +0.87 ±
+  0.56 before), on Qwen3-0.6B (+11.90 ± 1.05) and on GPT-2 (+3.29 ± 0.97). <code>dl-backtrace</code> cannot export
+  Gemma-3-1B. Its recovered classifier scores are clearly above random only on BERT. LRP on GPT-2 has to be
+  ranked by magnitude, because the target logit is negative. The DLBacktrace and LRP pages say so.</li>
+<li><strong>Models released in 2026.</strong> Qwen3.5, LFM2.5 and Gemma 4 need <code>transformers</code> 5. They run in a separate
+  environment with InterpSuite installed by <code>pip install --no-deps</code> (see the installation page). Neither <code>lxt</code> 2.1
+  nor <code>dl-backtrace</code> 0.1.13 can be imported with <code>transformers</code> 5, so LRP and DLBacktrace are unavailable there.
+  What runs on each family is in <a href="../supported-models/">Supported Models</a>.</li>
+</ul>
+<h4 id="docs-and-examples">Docs and examples<a class="headerlink" href="#docs-and-examples" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Docs site and logo.</strong> The site uses the Material theme and the design of the other Lexsi Labs library sites
+  (SafeTune, CircuitKIT), with the new InterpSuite logo; the home page is shorter. The README and the home page
+  name the licences of the libraries InterpSuite installs (DLBacktrace, Zennit, LXT).</li>
+<li><strong>Docs: the Applications page is removed</strong>, with the README's Applications table and the home page's link cards.</li>
+<li><strong>Docs and examples.</strong> The home page and README show a token map and a pixel map drawn from library runs
+  (<code>docs/assets/make_figures.py</code>). The example scripts are grouped into <code>quickstart/</code>, <code>evaluation/</code>, <code>analysis/</code>,
+  <code>pruning/</code>, <code>scale/</code> and <code>cli/</code> under <code>examples/</code>; file names are unchanged. <code>examples/colab/</code> gains <code>.ipynb</code>
+  notebooks generated from the <code>.py</code> exports, without outputs. The 15 exports that need no gated model run
+  without an error on a GPU with this version; two needed fixes first (<code>ALL_METHODS_BERT_comparison</code>,
+  <code>DLB_Qwen3-0.6B_textgeneration</code>).</li>
+</ul>
+<h2 id="020-28-december-2026">0.2.0 (28 December 2026)<a class="headerlink" href="#020-28-december-2026" title="Permanent link">&para;</a></h2>
+<h3 id="breaking-changes_1">Breaking changes<a class="headerlink" href="#breaking-changes_1" title="Permanent link">&para;</a></h3>
+<p>These change the numbers that existing code produces.</p>
+<p><strong>Integrated Gradients: default baseline.</strong> IG used to start from the embedding of token id 0 (a zero vector
+for Gemma and other scaled embeddings). In GPT-2, Llama-3 and Qwen, token id 0 is <code>"!"</code>, so the baseline was
+a real token. The default is now <code>baseline="auto"</code>: the PAD token's embedding when the model config has a
+valid <code>pad_token_id</code>, otherwise the EOS token's, otherwise the BOS token's (the usual stand-in for a missing PAD
+token), otherwise a zero vector with a <code>RuntimeWarning</code> (Gemma / scaled embeddings: always a zero vector). The baseline
+used is recorded in <code>raw.metadata["baseline"]</code>. BERT-family models have PAD = id 0, so their baseline does not
+change.
+Old behaviour: <code>IntegratedGradients(config={"baseline": 0})</code>.
+Recommended for decoder language models whose config defines an EOS token: <code>baseline="eos"</code> with
+<code>n_steps=256</code>. It added up best in the five-model check below; <code>auto</code> keeps its order (see
+<a href="../methods/integrated-gradients/#which-start-to-use">Which start to use</a>).
+Development builds of this release before the EOS / BOS fallback started from a zero vector on every model
+without a PAD token (Llama-3, Qwen3, Gemma), and the IG numbers in our earlier results and the preprint were
+made that way: <code>IntegratedGradients(config={"baseline": "zero"})</code> reproduces them. On models with scaled
+embeddings (Gemma) only <code>"auto"</code> and <code>"zero"</code> are accepted; a token baseline (<code>"pad"</code>, <code>"eos"</code>, <code>"bos"</code> or an
+id) now raises a <code>ValueError</code> instead of silently starting from zero.</p>
+<p><strong>Integrated Gradients: frozen target.</strong> For <code>MaxLogitTarget</code>, and <code>LogProbTarget</code> without a <code>token_id</code>, IG
+now fixes the target token (or class) to the model's prediction on the real input and scores every
+interpolation step on that same token. It used to re-pick the argmax at every step, so the steps could score
+different tokens and the attributions did not add up to the output change. <code>RefusalMarginTarget</code>,
+<code>LogitTarget</code> and other targets are not affected. The frozen token is recorded in
+<code>raw.metadata["frozen_token_id"]</code> (or <code>frozen_class_idx</code>).
+Old behaviour: <code>IntegratedGradients(config={"freeze_target": False})</code>.</p>
+<p><strong>Integrated Gradients: float32 sums.</strong> IG used to add up its per-step gradients in the model's own
+dtype. In bfloat16 that running sum keeps only about 3 significant digits, so once it is a few hundred
+times larger than one step most of each new step is rounded away. IG now sums in float32 whatever the
+model dtype, and returns float32 attributions. Scores on float32 models do not change. Scores on
+bfloat16 / float16 models do (less is lost to rounding). There is no switch back. This does not make IG add
+up on Llama, Qwen or Gemma with a zero-vector start; see Known limitations.</p>
+<p><strong>Comprehensiveness and sufficiency (evaluation).</strong> <code>deletion_curve()</code> and <code>insertion_curve()</code> now also
+return <code>comprehensiveness_topk</code> and <code>sufficiency_topk</code>: the ERASER definitions (DeYoung et al., 2020),
+averaged over the top 1 / 5 / 10 / 20 / 50% of features. <code>comprehensiveness_topk</code> is "confidence drop
+after removing only the top features" (higher is better). <code>sufficiency_topk</code> is "confidence lost when
+keeping only the top features" (<strong>lower</strong> is better). The per-k values are in <code>*_topk_bins</code>.
+The old keys <code>comprehensiveness</code> and <code>sufficiency</code> keep their old meaning (drop after deleting 100% of the
+features; confidence with 100% inserted). Both are the same for every attribution method, so they cannot
+compare methods. Use the <code>*_topk</code> keys for that.
+The evaluation config (<code>faithfulness</code> block of the YAML / <code>evaluation_config</code>) accepts two new keys:
+<code>ranking</code> (<code>"abs"</code>, the default and old behaviour, or <code>"signed"</code>) and <code>topk_bins</code> (a list of fractions).
+<code>display_evaluation_results</code> now reports the top-k values, and its findings use them as well as the AUCs.
+With <code>ranking="signed"</code> the curves rank the signed view of the scores (<code>canonical.view("signed")</code>). Before,
+they ranked <code>canonical.values</code>, which for IG and Gradient x Input on images is a magnitude, so "signed" ranked
+those by magnitude. Each curve now records which view it ranked in <code>ranking_view</code>. Saliency has no signed view
+(both rankings are the same for it).</p>
+<p><strong>LRP (LXT backend): the patch is removed after each call.</strong> LXT works by patching <code>torch</code> /
+<code>transformers</code> code. That patch used to stay installed for the rest of the Python process. Every gradient
+method run after the first LRP call (IG, Saliency, Gradient x Input), on any model, then ran with LRP's
+rules. The patch is now removed after each LRP call, so results of methods run after LRP change (they are
+now what their names say). LRP's own results do not change.
+Old behaviour: <code>LRPMethod(config={"keep_patched": True})</code>.
+Limits of this fix:</p>
+<ul>
+<li>Removing the patch restores the original module attributes and re-assigns <code>__class__</code> on the model's
+  submodules, and the patch is applied again on every call. This is <strong>not thread-safe</strong>: do not run LRP
+  and another method on models from the same <code>transformers</code> family in parallel threads of one process.
+  Separate processes are fine.</li>
+<li>It fixes a leak between methods. It does not change how close LXT's LRP is to conservation (see
+  "Known limitations" below).</li>
+</ul>
+<p><strong>LRP: partial rules are labelled.</strong> For RoBERTa, DistilBERT, DeBERTa, ELECTRA, ALBERT and Hugging Face
+ViT / DeiT / Swin, LXT applies only its LayerNorm rule (no attention or activation rules). These runs are now
+labelled <code>backend="lxt_partial"</code> (with a <code>RuntimeWarning</code>) instead of <code>"lxt"</code>. Qwen-MoE / Qwen3.5 have no LXT
+rules and are labelled <code>generic_input_x_grad</code>. Numbers do not change; only the label.
+Rules are now only claimed for the classes a model is built from:</p>
+<ul>
+<li>OPT, GPT-Neo and GPT-NeoX got only the LayerNorm rule but were labelled <code>"lxt"</code>; now <code>"lxt_partial"</code>.
+  Numbers do not change.</li>
+<li>Gemma 1 / 2 were routed to Gemma 3's classes, which they do not use, so they got no rules while labelled
+  <code>"lxt"</code>. They are now labelled <code>generic_input_x_grad</code>. Numbers do not change.</li>
+<li>Phi-1 / Phi-2 were routed to Phi-3's classes, which they do not use (plain Gradient x Input, labelled
+  <code>"lxt"</code>). They now get the LayerNorm rule, labelled <code>"lxt_partial"</code>. Numbers change.</li>
+<li>Falcon got LLaMA's gated-MLP rule, which does not fit its MLP. It now gets the LayerNorm rule, labelled
+  <code>"lxt_partial"</code>.</li>
+<li>Mixtral was routed to Mistral's classes, which it does not use. It now gets LLaMA's RMSNorm and attention
+  rules on its own classes (no rule for the mixture-of-experts layers), labelled <code>"lxt_partial"</code> with
+  <code>lrp_rules="RMSNorm and attention only"</code>. Numbers change.</li>
+</ul>
+<p><strong>LRP on BERT: the attention and activation rules now apply.</strong> LXT patches BERT by copying its own
+versions of BERT's classes into <code>transformers</code>. A model loaded before the patch keeps the old classes, so
+BERT only got the LayerNorm rule, while the result was labelled <code>"lxt"</code> (a BERT loaded after an earlier
+LRP call in the same process did get LXT's classes, because that patch was never removed). InterpSuite now points the loaded
+model's layers at LXT's classes for the length of the call, so BERT LRP scores change. They now match LXT's
+documented usage (patch first, then load the model).
+LXT 2.1's copy of BERT's attention comes from <code>transformers</code> 4.53 or older. From 4.54 on, <code>transformers</code>
+passes it arguments it does not accept (<code>cache_position</code>, then <code>past_key_values</code> in 4.56), and every forward
+pass used to crash. There none of LXT's BERT classes is used: only the LayerNorm rule applies (as before
+this release, and as for RoBERTa / DistilBERT), a <code>RuntimeWarning</code> is raised, and the result is labelled
+<code>backend="lxt_partial"</code>, <code>lrp_rules="LayerNorm only (...)"</code>. On a 12-layer BERT fine-tuned on SST-2
+(5 sentences), the relevances summed to -0.15 to +1.6 times the logit with all of LXT's rules
+(transformers 4.53.3), and to -10 to +14 times with the LayerNorm rule alone (4.57.6). LXT's activation
+rules are not used on their own: without the attention rule they gave -21 to +5 times. None of these adds
+up to the logit; the full rules come closest. For BERT LRP, use <code>transformers&lt;=4.53</code>. BERT LRP scores
+therefore depend on the installed <code>transformers</code> version: scores from 4.53 or older and from 4.54 or newer
+are not comparable.</p>
+<p><strong>LRP generic fallback on images.</strong> The generic Input x Gradient fallback summed the last axis of image
+inputs (the image width), returning <code>[batch, C, H]</code>. It now returns <code>[batch, C, H, W]</code> and the projector
+sums the channels.</p>
+<p><strong>AttentionWeights.</strong> For a single prediction it now raises a <code>ValueError</code> when the model returns no
+attention weights (load the model with <code>attn_implementation="eager"</code>). It used to return uniform scores
+without saying so. Inside the generation loop (<code>GenerationAttributor(method="attention")</code>) it still falls
+back to uniform scores, but now with a <code>RuntimeWarning</code> and <code>metadata["attention_fallback"] = "uniform"</code>
+(<code>None</code> when real attention weights were used). On encoder classifiers
+(BERT, DistilBERT, RoBERTa, ...) it now reads the attention from the <code>[CLS]</code> token, which their
+classification head uses, instead of the last token.
+Old behaviour for the query position: <code>config={"query_position": "last"}</code>.</p>
+<p><strong>ValueZeroing.</strong> It used to score <code>logits[0, -1, class_idx]</code> with <code>class_idx</code> taken from the target
+(0 when the target has none, e.g. <code>MaxLogitTarget</code>), so it often scored token id 0. It now uses the target
+specification, frozen like IG's, and also runs on classifiers. Note that it zeroes each token's input
+embedding (token occlusion, as in Li et al., 2016), not value vectors.</p>
+<p><strong>Neuron scores for Hugging Face <code>Conv1D</code> (GPT-2).</strong> <code>get_neuron_scores()</code> now returns one score per output
+neuron for <code>Conv1D</code> layers. They were treated like convolutions and returned per-token values.</p>
+<p><strong><code>pruning_integration</code>: inconsistent neuron scores now raise.</strong> When a layer's neuron-score size changes
+between calibration samples (the scores are per-token, not per-neuron), the layer used to be skipped without
+a message. It now raises <code>RuntimeError</code>. Variable-length inputs through a layer type whose
+<code>get_neuron_scores()</code> still returns per-token values will stop with this error. The <code>Conv1D</code> case above is
+fixed; for any other layer type that hits it, please open an issue.</p>
+<p><strong>GenerationAttributor with <code>method="saliency"</code>.</strong> Saliency returns one gradient vector per token
+(<code>[1, T, D]</code>). The generation loop flattened it and kept the first T numbers, so each "token score" was one
+embedding dimension of the first token. It now sums |gradient| over the embedding for each token, the same
+reduction as the canonical projection. Saliency matrices from <code>GenerationAttributor</code> change completely
+(example 12 and the GPT-2 Colab use it). Integrated Gradients and Gradient x Input already returned one score
+per token and do not change.</p>
+<p><strong>KernelSHAP: sampling seed.</strong> When not every coalition fits the sample budget, KernelSHAP samples
+coalitions. It always used seed 0 unless <code>config["seed"]</code> was set, so the run seed never reached it and a
+seed-stability check always reported 1.0. It now uses the run's seed (<code>ExplanationRun(seed=...)</code>, read with
+<code>torch.initial_seed()</code>) when <code>config["seed"]</code> is not given; the seed used is in <code>metadata["sampling_seed"]</code>.
+Exact runs (every coalition evaluated) do not change.
+Old behaviour: <code>KernelSHAP(config={"seed": 0})</code>.</p>
+<p><strong>SAE loading.</strong></p>
+<ul>
+<li>Gemma Scope SAEs (<code>params.npz</code> with no <code>cfg.json</code>) were loaded with the decoder bias subtracted from the
+  input before encoding, which Gemma Scope does not do, so every feature activation was off. They now encode
+  <code>x @ W_enc + b_enc</code>. SAELens SAEs follow their <code>apply_b_dec_to_input</code> as before. Pass <code>subtract_b_dec=</code> to
+  override.</li>
+<li>An SAE whose <code>architecture</code> is not <code>standard</code> or <code>jumprelu</code> (e.g. <code>topk</code>, <code>gated</code>) used to load as a ReLU SAE.
+  It now raises <code>NotImplementedError</code>.</li>
+<li><code>sae_quality()["variance_explained"]</code> used each batch's own mean for the total variance, so the number
+  changed with the batch size. It now uses one mean over all positions of all batches.</li>
+<li><code>attach_sae</code> registered its hook before adding the SAE module and outside its <code>try</code>, so a failure there (e.g.
+  a <code>name</code> with a dot) left the hook on the model. Both steps are now undone on any failure.</li>
+</ul>
+<p><strong>Activation patching: positions.</strong> An explicit list of positions was not checked: clean and corrupted inputs of
+different lengths or with different padding were patched slot by slot, and an out-of-range position wrapped
+around (<code>p % n_tokens</code>). Per-token patching (<code>positions="each"</code> or a list) now requires the same shape and the
+same attention mask in both runs, and a position outside <code>-n_tokens .. n_tokens - 1</code> raises <code>ValueError</code>.</p>
+<p><strong>Run manifests no longer store the hostname.</strong> <code>RunManifest.hostname</code> is now empty by default, since a
+machine's name can identify a person or an organisation. Pass <code>hostname=socket.gethostname()</code> to record it.</p>
+<p><strong>Saliency, Gradient x Input and IG on torchvision models.</strong> These methods called <code>model(pixel_values=x)</code>,
+which torchvision models and <code>nn.Sequential</code> (<code>forward(x)</code>) reject with a <code>TypeError</code>, so the install page's own
+"Verify Installation" example failed. A model whose <code>forward</code> does not name <code>pixel_values</code> (and takes no
+<code>**kwargs</code>) now gets the image positionally, as the LRP backend already did; Hugging Face vision models are called
+as before. Layer-wise runs also no longer print PyTorch's warning about reading <code>.grad</code> on a non-leaf tensor.</p>
+<p><strong>Python 3.10 or newer.</strong> <code>requires-python</code> is now <code>&gt;=3.10</code>, which is what CI tests (3.10 and 3.11).
+Python 3.9 reached its end of life in October 2025.</p>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>KernelSHAP</code>: perturbation method (forward passes only). Scores add up to f(all) - f(none); exact
+  when every subset fits the sample budget. Images use 16x16 patches by default.</li>
+<li>Canonical views: <code>canonical.view("signed")</code> and <code>canonical.view("magnitude")</code>, with
+  <code>provenance["default_view"]</code>. The default <code>values</code> are unchanged.</li>
+<li><code>consensus(strategy="veto" | "strict")</code> and <code>rank_scope="global"</code>. The default <code>rank_scope="layer"</code> is
+  unchanged.</li>
+<li><code>interpsuite.sae</code>: load SAELens / Gemma Scope sparse autoencoders, attach them to a model, score their
+  features, and check their quality (<code>sae_quality</code>).</li>
+<li><code>interpsuite.configure_logging(level)</code>: show the library's log messages (e.g. <code>"INFO"</code>, <code>"DEBUG"</code>).
+  <code>DLBacktraceMethod(config={"debug": True})</code> uses it; it used to stop with an <code>ImportError</code>.</li>
+<li>
+<p><code>interpsuite.mechanistic</code>: <code>activation_patching</code>, <code>logit_difference</code>, <code>target_metric</code>, <code>logit_lens</code>.
+  <code>target_metric</code> refuses targets that pick the top token themselves (<code>MaxLogitTarget</code>, <code>LogProbTarget</code>
+  without <code>token_id</code>, <code>GenerationTarget</code>): the clean, corrupted and patched runs would each be scored on
+  their own top token. Name the token instead.</p>
+</li>
+<li>
+<p>Documentation: pages for Attention Weights and Value Zeroing (with <code>GenerationAttributor</code>) and for the
+  <code>interpsuite</code> command line; the supported-models page lists every LRP route and its label; every exported
+  name is documented; <code>CITATION.cff</code>, <code>AUTHORS.md</code>, <code>CODE_OF_CONDUCT.md</code> and <code>SECURITY.md</code>.</p>
+</li>
+</ul>
+<h3 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>LRP conservation.</strong> LXT's LRP is not exactly conservative on models with bias terms and normalization
+  layers: the input relevances do not have to sum to the target logit. Every LRP call now records
+  <code>raw.metadata["relevance_sum"]</code> and the relative gap <code>raw.metadata["conservation_gap"]</code>
+  ((sum - output) / |output|); the LXT backend also keeps the absolute <code>conservation_error</code>. Check the
+  gap before reading LRP scores as a decomposition of the logit: on Llama-3.2-1B the relevances summed to
+  23-34% of the logit (6 prompts, bfloat16 and float32). The library's tests bound the gap only on tiny
+  random models without bias terms (Llama, Qwen3); for models with biases (GPT-2, BERT) they only check
+  that a finite gap is reported.</li>
+<li><strong>IG in <code>bfloat16</code>.</strong> IG is the method most sensitive to <code>bfloat16</code>. Across nine models (six from 2026: Qwen3.5-0.8B/2B/4B/9B, LFM2.5-1.2B, Gemma-4-12B; plus OLMo-3-7B, Qwen3-8B, Llama-3.1-8B; 100 prompts each), Saliency, KernelSHAP, and LRP (on the three earlier models, where it runs) kept rank correlation ≥ 0.94 between <code>float32</code> and <code>bfloat16</code> (Gradient×Input matched them except on Gemma-4-12B at ρ = 0.72), whereas IG fell to ρ ≤ 0.80 on Gemma-4-12B, Qwen3-8B, Qwen3.5-2B, and Qwen3.5-4B with the top token changing on 34–58% of prompts. Faithfulness metrics shifted by at most 0.038 and missed it. Run IG in <code>float32</code> when its scores will be used.
+  An earlier check for 0.2.0, on 13 models (124M to 8B, 100 prompts each), found the same pattern: Saliency,
+  Gradient x Input, LRP and KernelSHAP kept a rank correlation of at least 0.97, IG fell to 0.50-0.72 on SmolLM3-3B,
+  Qwen2.5-7B and OLMo-2-7B with its top token changing on 20-39% of prompts, and the faithfulness metrics changed by
+  at most 0.024.</li>
+<li><strong>BERT LRP needs <code>transformers&lt;=4.53</code>.</strong> <code>pyproject.toml</code> allows newer versions, which the rest of the
+  library supports. With 4.54 or newer, BERT LRP uses only the LayerNorm rule, raises a <code>RuntimeWarning</code>
+  and is labelled <code>backend="lxt_partial"</code> (see "LRP on BERT" above). For BERT LRP, install the <code>bert-lrp</code>
+  extra, which pins <code>transformers&gt;=4.52.3,&lt;4.54</code> (<code>pip install -e ".[bert-lrp]"</code> from a clone, or
+  <code>"interpsuite[bert-lrp] @ git+https://github.com/Lexsi-Labs/interpsuite.git@main"</code>).</li>
+<li><strong>IG from a zero vector on Llama, Qwen and Gemma.</strong> Before the EOS and BOS fallback, a model with no PAD
+  token (Llama-3, Qwen3, Gemma) made <code>baseline="auto"</code> start IG from a zero vector; <code>auto</code> now tries the EOS
+  and then the BOS token first. Through the library on five models (12 prompts, float32 except Gemma-3-12B in bfloat16), the model's own PAD token was not much better than the zero vector: 26 to 110% at 64 and 256 steps on the three Llama copies that define one. The EOS token gave a smaller gap than PAD at 64 and 256 steps on all three, and at 256 steps it added up on Llama-3.2-3B and Llama-3.1-8B (median 0.4% and 0.8%), but not on Llama-3.2-1B (10%) or Qwen3-8B (43 to 90%; it has no PAD token, so <code>auto</code> already starts it from EOS). BOS was erratic. No start that <code>auto</code> picks met the pre-set rule (a median gap of 5% or less at 64 steps). Since 1.0.0 <code>auto</code> tries EOS before PAD for generation; check the sum either way. The figures below are from the
+  zero start. From that start, IG's scores do not add up to
+  f(input) - f(baseline): on five models from 1B to 12B (bfloat16) the median gap is 28 to 95% at 16, 64
+  and 256 steps. On Llama-3.2-1B and Llama-3.1-8B in float32 the gap is as large, and the library's sum
+  equals a separate reference sum, so neither rounding nor the summing causes it. More steps do not help,
+  because the problem is the starting point. On those two models (float32) the logit is exactly 0 at the
+  zero vector but already 2 to 12 at alpha = 1e-12 (median 4.9 and 6.6). At that size each layer is close
+  to linear, because RMSNorm's eps (1e-5) is far larger than the mean square of its input, but the gain is
+  large: the norm multiplies its input by about 1/sqrt(eps) (about 300, times its weight) instead of
+  bringing it to a fixed size. The hidden-state sizes at alpha = 1e-12 show the residual stream growing 2
+  to 580 times per layer until it reaches normal size, after layer 8 on Llama-3.2-1B (all 12 prompts) and
+  after layer 9 on Llama-3.1-8B (all 6 prompts); from there on it is about as large as for the real input.
+  So the logit has already moved before the first point of any step grid. With 1,024 points in each decade
+  from 1e-12 to 1, IG matches the logit change over that range (median gap 0.8% on Llama-3.1-8B, 9% on
+  Llama-3.2-1B). Do not read zero-start IG scores on these models as a split of the
+  logit; how well they rank tokens has not been tested. A token baseline avoids the zero vector but does not
+  make IG add up by itself: see the Llama-3.2-1B numbers at the start of this item.
+  On models released in 2026 (InterpSuite 1.0.0, <code>transformers</code> 5.27.1, 12 prompts, float32), the EOS start that <code>auto</code>
+  picks added up at 256 steps on LFM2.5-1.2B (median 0.2%) and Qwen3.5-9B (3.2%) but not on Qwen3.5-2B (21%); from
+  the zero vector the gap on these three was 40 to 552%. Gemma-4-12B allows only the zero start (scaled embeddings),
+  with a gap of 94 to 115%.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../contributing/guide/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Contributing">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Contributing
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../community/licences/" class="md-footer__link md-footer__link--next" aria-label="Next: Licenses">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Licenses
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 <a href="https://lexsi.ai" target="_blank" rel="noopener">Lexsi Labs</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://lexsi.ai/" target="_blank" rel="noopener" title="Lexsi Labs" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/Lexsi-Labs/InterpSuite" target="_blank" rel="noopener" title="InterpSuite on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://huggingface.co/Lexsi" target="_blank" rel="noopener" title="Lexsi Labs on Hugging Face" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://x.com/Lexsi_labs" target="_blank" rel="noopener" title="Lexsi Labs on X" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/lexsi-labs/" target="_blank" rel="noopener" title="Lexsi Labs on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://discord.gg/MhVUGVYE8q" target="_blank" rel="noopener" title="Lexsi Labs on Discord" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/interpsuite.js"></script>
+      
+    
+  </body>
+</html>
