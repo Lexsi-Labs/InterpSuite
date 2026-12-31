@@ -1,0 +1,66 @@
+# InterpSuite Configuration with Stability Evaluation
+# Example showing how to use the new seed stability metrics
+
+experiment:
+  run_id_prefix: "stability_test"
+  output_dir: "./stability_results"
+
+model:
+  name: "textattack/bert-base-uncased-SST-2"
+  device: "auto"  # auto, cpu, cuda
+
+task:
+  type: "text-classification"
+  target_spec: "logit_predicted"  # logit_predicted, logit_diff_true_vs_foil
+
+data:
+  test_sentences:
+    - "This movie is absolutely fantastic!"
+    - "The plot was confusing and boring."
+  max_length: 128
+
+methods:
+  enabled:
+    - "saliency"
+    - "integrated_gradients"
+    - "lrp"
+  
+  # Method-specific configurations
+  saliency: {}
+  integrated_gradients:
+    steps: 50
+  lrp:
+    rule: "epsilon"
+
+# NEW: Comprehensive evaluation configuration
+evaluation:
+  # Sanity checks
+  sanity_checks:
+    numeric_validity: true      # Check for NaN/Inf values
+    sensitivity: true           # Check for non-trivial attributions
+    deletion_curve: true        # Faithfulness: remove important tokens
+    insertion_curve: true       # Faithfulness: add important tokens
+    loo_correlation: true       # NEW: Leave-One-Out feature importance correlation
+    randomization: false        # Expensive: test with random weights
+  
+  # Faithfulness parameters
+  faithfulness:
+    deletion_steps: 10          # Number of deletion steps
+    insertion_steps: 10         # Number of insertion steps
+    loo_batch_size: 16          # NEW: Batch size for LOO perturbations
+  
+  # NEW: Stability evaluation
+  stability:
+    enabled: true               # Enable seed stability testing
+    num_seeds: 5                # Test with 5 different seeds
+    base_seed: 42               # Base seed value
+
+# Storage options
+storage:
+  save_raw_outputs: true
+  attribution_only: false       # Save full results including metadata
+  save_graph_relevance: false
+
+# Reproducibility
+reproducibility:
+  seed: 42

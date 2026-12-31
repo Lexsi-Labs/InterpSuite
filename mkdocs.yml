@@ -1,0 +1,177 @@
+site_name: InterpSuite
+site_description: A unified, reproducible framework for post-hoc interpretability on PyTorch models
+site_author: Lexsi Labs
+site_url: https://interpsuite.lexsi.ai
+copyright: >
+  Copyright &copy; 2026 <a href="https://lexsi.ai" target="_blank" rel="noopener">Lexsi Labs</a>
+
+repo_name: Lexsi-Labs/InterpSuite
+repo_url: https://github.com/Lexsi-Labs/InterpSuite
+# Disable "Edit on ..." link; keep repo link in header
+edit_uri: null
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/interpsuite-mark-light.png
+  favicon: assets/favicon.png
+  font:
+    text: Schibsted Grotesk
+    code: IBM Plex Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - navigation.prune
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+extra_css:
+  - assets/interpsuite.css
+
+extra_javascript:
+  - assets/interpsuite.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: .
+      check_paths: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Basic Concepts: getting-started/basic-concepts.md
+    - Configuration: getting-started/configuration.md
+  - User Guide:
+    - Overview: user-guide/overview.md
+    - Attribution Methods: user-guide/attribution-methods.md
+    - Target Specifications: user-guide/target-specifications.md
+    - Sequential Attribution: user-guide/sequential-attribution.md
+    - Layer-wise Analysis: user-guide/layer-wise-analysis.md
+    - Neuron Importance Scoring: user-guide/neuron-importance.md
+    - Evaluation: user-guide/evaluation.md
+    - Inside the Model: user-guide/inside-the-model.md
+    - Sparse Autoencoder Features: user-guide/sae-features.md
+    - Artifact Storage: user-guide/artifact-storage.md
+    - Multi-Method Comparison: user-guide/multi-method-comparison.md
+    - Cross-Model Comparison: user-guide/cross-model-comparison.md
+    - Command Line: user-guide/command-line.md
+    - Troubleshooting: user-guide/troubleshooting.md
+  - Methods:
+    - Overview: methods/overview.md
+    - LRP: methods/lrp.md
+    - Integrated Gradients: methods/integrated-gradients.md
+    - DLBacktrace: methods/dlbacktrace.md
+    - Saliency & Gradient×Input: methods/saliency-gradient-input.md
+    - KernelSHAP: methods/kernel-shap.md
+    - Attention Weights & Value Zeroing: methods/attention-value-zeroing.md
+  - API Reference:
+    - Overview: api-reference/overview.md
+    - Core: api-reference/core.md
+    - Attribution Methods: api-reference/methods.md
+    - Evaluation: api-reference/evaluation.md
+    - Evaluation Result Schema: api-reference/evaluation-result-schema.md
+    - Storage: api-reference/storage.md
+    - Query & Comparison: api-reference/query-and-comparison.md
+    - Pruning Integration: api-reference/pruning.md
+    - Mechanistic Tools: api-reference/mechanistic.md
+    - Sparse Autoencoders: api-reference/sae.md
+  - Examples:
+    - Overview: examples/overview.md
+    - Colab Notebooks: examples/notebooks.md
+  - Reference:
+    - Architecture: advanced/architecture.md
+    - Supported Models: supported-models.md
+    - Known Limitations: community/limitations.md
+  - Community:
+    - Contributing: contributing/guide.md
+    - Release Notes: release-notes.md
+    - Licenses: community/licences.md
+
+extra:
+  social:
+    - icon: material/web
+      link: https://lexsi.ai/
+      name: Lexsi Labs
+    - icon: fontawesome/brands/github
+      link: https://github.com/Lexsi-Labs/InterpSuite
+      name: InterpSuite on GitHub
+    - icon: simple/huggingface
+      link: https://huggingface.co/Lexsi
+      name: Lexsi Labs on Hugging Face
+    - icon: fontawesome/brands/x-twitter
+      link: https://x.com/Lexsi_labs
+      name: Lexsi Labs on X
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/company/lexsi-labs/
+      name: Lexsi Labs on LinkedIn
+    - icon: fontawesome/brands/discord
+      link: https://discord.gg/MhVUGVYE8q
+      name: Lexsi Labs on Discord
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - .
+          options:
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            heading_level: 3
+            allow_inspection: false
+            docstring_options:
+              # The docstrings name their types in prose, not in Google-style "(type)" form: do not warn for each one.
+              warn_missing_types: false
+              # A "Returns:" section describes one value; its "Format: ..." lines are part of that description.
+              returns_multiple_items: false

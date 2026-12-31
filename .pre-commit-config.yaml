@@ -1,0 +1,17 @@
+# Pre-commit hooks for InterpSuite.
+#   one-time setup:  pip install pre-commit && pre-commit install
+#   manual full scan: pre-commit run --all-files
+# gitleaks blocks any commit that introduces a secret (GitHub PATs, HF tokens, etc.).
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace

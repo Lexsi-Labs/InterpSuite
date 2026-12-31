@@ -1,0 +1,69 @@
+# InterpSuite Calibration Dataset Sweep Configuration
+# ====================================================
+# `interpsuite run --config examples/cli/config_calibration_sweep.yaml --method lrp`
+# runs this file as one LRP run on BERT SST-2 and saves it under ./calibration_results.
+#
+# The CLI does not read the `calibration:` block. That block lists the arguments
+# of CalibrationRunner, which pruning/16_calibration_dataset_sweep.py sets in Python.
+
+experiment:
+  name: "calibration_sweep"
+  output_dir: "./calibration_results"
+  run_id_prefix: "cal"
+
+model:
+  name: "textattack/bert-base-uncased-SST-2"
+  precision: "float32"
+  device: "auto"
+
+task:
+  type: "text-classification"
+  target_spec: "logit_predicted"
+
+data:
+  # pruning/16_calibration_dataset_sweep.py defines its 20 texts in Python.
+  batch_size: 4
+  max_length: 128
+  # dataset_path: "./sentiment_data.txt"  # Optional: path to dataset file
+
+methods:
+  enabled: ["lrp"]
+
+  lrp:
+    return_layer_wise: true
+    rule: "epsilon"
+
+calibration:
+  # Arguments of CalibrationRunner (not read by the CLI)
+  method_name: "LRP"
+  target_spec: "logit_predicted"
+  reduce: "mean"              # mean | sum | median | topk_freq
+  topk_freq_k: 100            # Used when reduce="topk_freq"
+  neuron_aggregate: "sum"     # How to aggregate per-neuron scores
+  shape_mode: "neuron_1d"     # Shape of output
+  signed: true                # Keep sign (true) or use absolute value (false)
+
+  # Layer filtering
+  layer_kind: "mlp"           # Optional: filter by layer kind (mlp, attention, etc.)
+  layer_pattern: null         # Optional: regex pattern for layer names
+  max_batches: 20             # Process max 20 batches
+
+evaluation:
+  sanity_checks:
+    numeric_validity: true
+    sensitivity: false
+    deletion_curve: false
+    randomization: false
+
+storage:
+  save_raw_outputs: true
+  save_canonical_outputs: true
+  attribution_only: false
+
+reproducibility:
+  seed: 42
+  deterministic: true
+
+logging:
+  level: "INFO"
+  verbose: true

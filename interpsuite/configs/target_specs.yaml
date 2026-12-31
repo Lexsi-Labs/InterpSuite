@@ -1,0 +1,90 @@
+# InterpSuite Target Specifications
+# =================================
+# This file defines all supported target specifications.
+# Each spec explicitly defines what scalar value is being explained.
+
+# CLASSIFICATION TARGETS
+# ----------------------
+# For text-classification and sequence-classification tasks
+
+classification:
+  logit_true:
+    description: "Logit of the true/ground-truth class"
+    compute: "logits[batch_idx, true_class_idx]"
+    required_args:
+      - "true_class"
+    use_case: "When you have ground-truth labels and want to explain the correct prediction"
+
+  logit_predicted:
+    description: "Logit of the predicted (argmax) class"
+    compute: "logits[batch_idx, argmax(logits)]"
+    required_args: []
+    use_case: "When you want to explain why the model chose its prediction"
+
+  logit_diff_true_vs_foil:
+    description: "Difference between true class and foil class logits"
+    compute: "logits[batch_idx, true_class_idx] - logits[batch_idx, foil_class_idx]"
+    required_args:
+      - "true_class"
+    optional_args:
+      - "foil_class"  # Defaults to 1 - true_class for binary
+    note: "Recommended for contrastive explanations. For binary classification, foil is automatically set to 1 - true_class"
+    use_case: "Contrastive explanations showing why class A over class B"
+
+# GENERATION TARGETS (Planned)
+# ----------------------------
+# For causal-lm and text-generation tasks
+
+generation:
+  next_token_logprob:
+    description: "Log probability of next token at position t"
+    compute: "log_softmax(logits[batch_idx, position_t])[target_token_id]"
+    required_args:
+      - "position"
+      - "target_token_id"
+    use_case: "Explaining autoregressive language model predictions"
+
+  next_token_logit:
+    description: "Raw logit of next token at position t"
+    compute: "logits[batch_idx, position_t, target_token_id]"
+    required_args:
+      - "position"
+      - "target_token_id"
+    use_case: "When you need the raw (unnormalized) score"
+
+# SEQUENCE TARGETS (Planned)
+# --------------------------
+# For sequence labeling and span extraction
+
+sequence:
+  span_loss:
+    description: "Loss over a specific span (e.g., answer span, completion)"
+    compute: "loss_fn(logits[:, start:end], labels[:, start:end])"
+    required_args:
+      - "start"
+      - "end"
+      - "labels"
+    use_case: "Explaining predictions over a span, such as QA answer extraction"
+
+# TASK TO TARGET MAPPING
+# ----------------------
+# Which targets are valid for which tasks
+
+task_compatibility:
+  text-classification:
+    - "logit_true"
+    - "logit_predicted"
+    - "logit_diff_true_vs_foil"
+
+  sequence-classification:
+    - "logit_true"
+    - "logit_predicted"
+    - "logit_diff_true_vs_foil"
+
+  causal-lm:
+    - "next_token_logprob"
+    - "next_token_logit"
+
+  text-generation:
+    - "next_token_logprob"
+    - "next_token_logit"

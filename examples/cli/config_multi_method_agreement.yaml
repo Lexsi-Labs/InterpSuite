@@ -1,0 +1,69 @@
+# InterpSuite Multi-Method Agreement Configuration
+# ================================================
+# This config demonstrates running multiple attribution methods on the same input
+# and analyzing their agreement/disagreement.
+#
+# Run with:
+#   interpsuite run --config examples/cli/config_multi_method_agreement.yaml
+
+experiment:
+  name: "multi_method_agreement"
+  output_dir: "./agreement_results"
+  run_id_prefix: "mma"
+
+model:
+  name: "textattack/bert-base-uncased-SST-2"
+  precision: "float32"
+  device: "auto"
+
+task:
+  type: "text-classification"
+  target_spec: "logit_predicted"
+
+data:
+  test_sentences:
+    - "This movie is absolutely fantastic and I loved every minute of it!"
+  batch_size: 1
+  max_length: 128
+
+methods:
+  enabled: ["saliency", "integrated_gradients", "lrp", "grad_input"]
+
+  saliency:
+    return_layer_wise: true
+
+  integrated_gradients:
+    n_steps: 30
+    return_layer_wise: true
+
+  lrp:
+    return_layer_wise: true
+    rule: "epsilon"
+
+  grad_input:
+    return_layer_wise: true
+
+evaluation:
+  sanity_checks:
+    numeric_validity: true
+    sensitivity: true
+    deletion_curve: false
+    insertion_curve: false
+    randomization: false
+
+  faithfulness:
+    deletion_steps: 5
+
+storage:
+  save_raw_outputs: true
+  save_canonical_outputs: true
+  attribution_only: false
+  save_graph_relevance: false
+
+reproducibility:
+  seed: 42
+  deterministic: true
+
+logging:
+  level: "INFO"
+  verbose: true

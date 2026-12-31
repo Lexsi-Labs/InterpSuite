@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use InterpSuite, please cite it as below."
+type: software
+title: "InterpSuite: A Unified, Reproducible Framework for Post-hoc Interpretability"
+abstract: >-
+  A framework for post-hoc interpretability on PyTorch models: eight attribution methods behind one interface,
+  explicit targets, one canonical output space, evaluation, and reproducible run manifests.
+authors:
+  - given-names: Pratinav
+    family-names: Seth
+    affiliation: Lexsi Labs
+  - given-names: Ananth
+    family-names: Eswar
+    affiliation: Lexsi Labs
+  - given-names: Utsav
+    family-names: Avaiya
+    affiliation: Lexsi Labs
+  - given-names: RamReddy Nishanth
+    family-names: Reddy
+    affiliation: Lexsi Labs
+  - given-names: Neeraj Kumar
+    family-names: Singh
+    affiliation: Lexsi Labs
+  - given-names: Omkar
+    family-names: Kakade
+    affiliation: Lexsi Labs
+  - given-names: Chintan
+    family-names: Chitroda
+    affiliation: Lexsi Labs
+  - given-names: Vinay Kumar
+    family-names: Sankarapu
+    affiliation: Lexsi Labs
+version: 1.0.0
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/Lexsi-Labs/interpsuite"
+url: "https://interpsuite.lexsi.ai"
+keywords:
+  - interpretability
+  - explainability
+  - attribution
+  - pytorch

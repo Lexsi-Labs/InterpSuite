@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+<!-- Titles, Open Graph / Twitter cards and JSON-LD, as on the other Lexsi Labs library sites. -->
+
+{% block htmltitle %}
+  {% if page and page.is_homepage %}
+    <title>InterpSuite: post-hoc interpretability for PyTorch, behind one API</title>
+  {% elif page and page.title %}
+    <title>{{ page.title | striptags }} · InterpSuite</title>
+  {% else %}
+    <title>{{ config.site_name }}</title>
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {% set page_desc = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  {% set page_title = "InterpSuite: post-hoc interpretability for PyTorch, behind one API" if (page and page.is_homepage) else ((page.title ~ " · InterpSuite") if (page and page.title) else config.site_name) %}
+  {% set page_url = page.canonical_url if page and page.canonical_url else config.site_url %}
+  {% set og_image = config.site_url ~ "/assets/interpsuite-logo-black.png" %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InterpSuite">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_desc }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_desc }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "InterpSuite",
+    "description": "{{ config.site_description }}",
+    "url": "{{ config.site_url }}",
+    "codeRepository": "https://github.com/Lexsi-Labs/interpsuite",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.10+",
+    "license": "https://github.com/Lexsi-Labs/interpsuite/blob/main/LICENSE",
+    "author": [
+      {"@type": "Person", "name": "Pratinav Seth"},
+      {"@type": "Person", "name": "Ananth Eswar"},
+      {"@type": "Person", "name": "Utsav Avaiya"},
+      {"@type": "Person", "name": "RamReddy Nishanth Reddy"},
+      {"@type": "Person", "name": "Neeraj Kumar Singh"},
+      {"@type": "Person", "name": "Omkar Kakade"},
+      {"@type": "Person", "name": "Chintan Chitroda"},
+      {"@type": "Person", "name": "Vinay Kumar Sankarapu"}
+    ],
+    "keywords": "interpretability, attribution, explainability, layer-wise relevance propagation, integrated gradients, KernelSHAP, DLBacktrace, PyTorch"
+  }
+  </script>
+{% endblock %}

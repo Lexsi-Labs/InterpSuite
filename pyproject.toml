@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interpsuite"
+version = "1.0.0"
+description = "A unified, reproducible framework for post-hoc interpretability methods on PyTorch models"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Pratinav Seth"},
+    {name = "Ananth Eswar"},
+    {name = "Utsav Avaiya"},
+    {name = "RamReddy Nishanth Reddy"},
+    {name = "Neeraj Kumar Singh"},
+    {name = "Omkar Kakade"},
+    {name = "Chintan Chitroda"},
+    {name = "Vinay Kumar Sankarapu"},
+]
+keywords = ["interpretability", "explainability", "pytorch", "machine-learning", "deep-learning"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch==2.6.0",
+    "torchvision==0.21.0",
+    "torchaudio==2.6.0",
+    # BERT LRP needs transformers<=4.53 (LXT 2.1's BERT classes). With 4.54 or newer it uses only the
+    # LayerNorm rule (backend="lxt_partial", RuntimeWarning); see docs/methods/lrp.md.
+    "transformers>=4.52.3",
+    # numpy 2.6.0 breaks "import tensorflow" (2.22.1), which dl-backtrace installs and transformers then
+    # imports: no model class can be loaded. 2.5.5 works.
+    "numpy>=1.26.0,<2.6",
+    "scipy>=1.10.0",
+    "psutil>=5.9.0",
+    "pyyaml>=6.0",
+    "dl-backtrace==0.1.13",
+    # dl-backtrace imports torch.utils.cpp_extension, which imports setuptools; Python 3.12+ and uv
+    # environments do not ship it.
+    "setuptools",
+    "lxt==2.1.0",
+    "zennit>=0.5.0",
+    "matplotlib",
+    "accelerate>=0.26.0",
+    # Releases before 3.0 fail to import with current pyarrow (PyExtensionType was removed). Without this floor
+    # the resolver falls back to 2.14, because newer releases need a huggingface-hub that transformers 4.52 excludes.
+    "datasets>=3.0",
+]
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=26.10.1",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+gpu = [
+    "GPUtil>=1.4.0",
+]
+# BERT LRP needs transformers 4.53 or older; this extra enforces the bound (see docs/methods/lrp.md).
+bert-lrp = [
+    "transformers>=4.52.3,<4.54",
+]
+all = [
+    "interpsuite[dev,gpu]",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/Lexsi-Labs/interpsuite"
+"Documentation" = "https://interpsuite.lexsi.ai"
+"Repository" = "https://github.com/Lexsi-Labs/interpsuite"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["interpsuite*"]
+
+[tool.setuptools.package-data]
+interpsuite = ["configs/*.yaml"]
+
+[project.scripts]
+interpsuite = "interpsuite.scripts.cli:main"
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

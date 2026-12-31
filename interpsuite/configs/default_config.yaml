@@ -1,0 +1,88 @@
+# InterpSuite Default Configuration
+# ================================
+# This is the default configuration for InterpSuite experiments.
+# Copy and modify this file for your specific use case.
+
+experiment:
+  name: "golden_run"
+  output_dir: "./interpsuite_artifacts"
+  run_id_prefix: "run"
+
+model:
+  name: "textattack/bert-base-uncased-SST-2"
+  precision: "float32"  # float32, float16, bfloat16
+  device: "cuda"  # cuda, cpu, auto
+
+task:
+  type: "text-classification"
+  target_spec: "logit_diff_true_vs_foil"  # See target_specs.yaml
+
+data:
+  test_sentences:
+    - "This movie is fantastic and I loved every moment!"
+    - "Terrible film, waste of time and money."
+    - "The acting was mediocre but the plot was okay."
+  batch_size: 1
+  max_length: 512
+
+methods:
+  enabled:
+    - "saliency"
+    # - "lrp"
+    # - "grad_input"
+    # - "integrated_gradients"
+    # - "dlbacktrace"
+  
+  dlbacktrace:
+    # Requirement: Explicit task selection (mandatory)
+    # DLBacktrace supports: "text-classification", "image-classification", "generation"
+    # TargetSpec is metadata-only for DLBacktrace
+    dl_task: "text-classification"
+    
+    # Generation-specific parameters (ignored for classification)
+    max_new_tokens: 5
+    dlb_tokens_count: 3
+    temperature: 0.7
+    top_p: 0.9
+    
+    # Model-specific
+    is_moe: false  # Set to true for Mixture-of-Experts models
+    model_type: "auto"
+    
+    # Debug
+    debug: false
+
+reproducibility:
+  seed: 42
+  alternative_seeds: [123, 456]  # For stability testing
+  deterministic: true
+
+evaluation:
+  sanity_checks:
+    numeric_validity: true
+    sensitivity: false  # Non-trivial attribution check
+    deletion_curve: true
+    insertion_curve: false
+    randomization: false  # Expensive, disabled by default
+
+  faithfulness:
+    deletion_steps: 10
+    insertion_steps: 10
+
+  stability:
+    check_seeds: false  # Disabled by default
+    check_batch_order: false
+
+storage:
+  save_raw_outputs: true
+  save_canonical_outputs: true
+  attribution_only: false  # If true, also save lightweight attribution.pt
+  save_graph_relevance: false  # If true and method is DLBacktrace, save graph_relevance.pt
+  save_predictions: true
+  save_tokens: true
+  generate_report: true
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  save_logs: true
+  verbose: true
